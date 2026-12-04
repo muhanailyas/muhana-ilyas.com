@@ -1,0 +1,19 @@
+---
+// Secondary navigation for the MetaInclusa module, shown under the page title.
+import { BASE } from '../../lib/metainclusa/site';
+const path = Astro.url.pathname.replace(/\/+$/, '') + '/';
+const items = [
+  { href: `${BASE}/`, label: 'Beranda' },
+  { href: `${BASE}/#jalur-belajar`, label: 'Tutorial' },
+  { href: `${BASE}/kalkulator/`, label: 'Kalkulator' },
+  { href: `${BASE}/forest-plot/`, label: 'Forest Plot Generator' },
+  { href: `${BASE}/network-plot/`, label: 'NMA' },
+  { href: `${BASE}/risiko-bias/`, label: 'Risiko bias' },
+  { href: `${BASE}/prisma/`, label: 'PRISMA' },
+  { href: `${BASE}/swim/`, label: 'SWiM' },
+  { href: `${BASE}/#cara-mengutip`, label: 'Cara mengutip' },
+];
+---
+<nav class="mn-subnav" aria-label="Navigasi MetaInclusa">
+  {items.map((i) => <a href={i.href} aria-current={i.href === path ? 'page' : undefined}>{i.label}</a>)}
+</nav>

@@ -1,0 +1,22 @@
+---
+// How to cite MetaInclusa. Texts come from Admin > MetaInclusa > Cara mengutip.
+import { MN } from '../../lib/metainclusa/site';
+import { mdInline } from '../../lib/site';
+interface Props { heading?: string; level?: 2 | 3; id?: string }
+const { heading = 'Cara mengutip MetaInclusa', level = 2, id } = Astro.props;
+const c = MN.citation;
+const H = level === 2 ? 'h2' : 'h3';
+---
+<section class="mn-cite" id={id} aria-label={heading}>
+  <H>{heading}</H>
+  {c.status && <p class="status" set:html={mdInline(c.status)} />}
+  <p><strong>APA:</strong> <span data-cite>{c.apa}</span> <button type="button" class="textbtn" data-copy-cite="apa">Salin</button></p>
+  <p><strong>Vancouver:</strong> <span>{c.vancouver}</span> <button type="button" class="textbtn" data-copy-cite="vancouver">Salin</button></p>
+  <details><summary>BibTeX (Mendeley, Zotero, EndNote)</summary><pre>{c.bibtex}</pre><button type="button" class="textbtn" data-copy-cite="bibtex">Salin BibTeX</button></details>
+</section>
+<script is:inline define:vars={{ c }}>
+  document.querySelectorAll('[data-copy-cite]').forEach((b) => b.addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText(c[b.dataset.copyCite]);
+    b.textContent = 'Tersalin ✓';
+  }));
+</script>

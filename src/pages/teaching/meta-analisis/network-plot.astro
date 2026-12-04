@@ -1,0 +1,14 @@
+---
+import ToolPage from '../../../components/metainclusa/ToolPage.astro';
+import { MN, BASE } from '../../../lib/metainclusa/site';
+---
+<ToolPage title="Network Meta-Analysis" seoTitle="Network Meta-Analysis Online: Grafik Jaringan, League Table, P-score (MetaInclusa)" slug="network-plot" beta
+  description="Network meta-analysis frekuentis gratis di browser untuk studi dua lengan: grafik jaringan, forest plot terhadap pembanding, tabel liga (league table), dan peringkat P-score. Diuji terhadap paket R netmeta."
+  intro="Bandingkan banyak intervensi sekaligus dari studi head-to-head. Model grafis-teoretis (weighted least squares) dengan τ² DerSimonian-Laird umum, seperti paket R netmeta.">
+  <p class="mn-note">Versi beta: hanya untuk studi dua lengan. Hasil identik dengan R <code>netmeta</code> pada contoh Senn dkk. (2013). Untuk studi multi-lengan, evaluasi inkonsistensi (node-splitting, design-by-treatment) dan penilaian CINeMA, gunakan <a href={`${BASE}/network-meta-analysis/`}>tutorial NMA di R</a>. {MN.privacy_note}</p>
+  <div id="mn-nma"><p class="meta">Memuat…</p></div>
+</ToolPage>
+<script>
+  import { mountNMA } from '../../../lib/metainclusa/tools-ui.mjs';
+  mountNMA(document.getElementById('mn-nma') as HTMLElement);
+</script>

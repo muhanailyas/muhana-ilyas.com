@@ -5,6 +5,7 @@ Personal academic website of Muhana Fawwazy Ilyas. Static site built with [Astro
 - **Setting it up:** [docs/DEPLOY.md](docs/DEPLOY.md)
 - **Editing content:** [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md)
 - **Atlas page:** [docs/ATLAS-GO-LIVE.md](docs/ATLAS-GO-LIVE.md)
+- **MetaInclusa (Teaching > Meta-Analisis):** [docs/METAINCLUSA-GUIDE.md](docs/METAINCLUSA-GUIDE.md)
 
 ## Folder structure
 

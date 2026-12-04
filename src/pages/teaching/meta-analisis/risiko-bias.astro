@@ -1,0 +1,14 @@
+---
+import ToolPage from '../../../components/metainclusa/ToolPage.astro';
+import { BASE } from '../../../lib/metainclusa/site';
+---
+<ToolPage title="Plot Risiko Bias" seoTitle="Generator Traffic Light Risiko Bias RoB 2, ROBINS-I, EPHPP (MetaInclusa)" slug="risiko-bias" beta
+  description="Buat traffic light plot dan summary plot risiko bias gratis: RoB 2, ROBINS-I, EPHPP, Newcastle-Ottawa. Tempel tabel penilaian, unduh SVG atau PNG."
+  intro="Tempel tabel hasil penilaian risiko bias, sesuaikan nama domain, lalu unduh traffic light plot dan grafik ringkasan.">
+  <div id="mn-rob"><p class="meta">Memuat…</p></div>
+  <p class="meta" style="margin-top:1rem">Ingin membuatnya di R? Lihat tutorial <a href={`${BASE}/risiko-bias-prisma/`}>Risiko bias dan PRISMA</a> (paket <code>robvis</code>).</p>
+</ToolPage>
+<script>
+  import { mountRoB } from '../../../lib/metainclusa/tools-ui.mjs';
+  mountRoB(document.getElementById('mn-rob') as HTMLElement);
+</script>

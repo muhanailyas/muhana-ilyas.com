@@ -276,6 +276,76 @@ collections:
           - { name: image, label: "Live: image (if not embedding an app)", widget: image, required: false }
           - { name: body, label: "Live: description", widget: markdown }
 
+      # MetaInclusa module (Teaching > Meta-Analisis): hub page texts, citation, Teaching banner and FAQ
+      - name: metainclusa
+        label: "MetaInclusa: halaman utama dan pengaturan"
+        file: content/settings/metainclusa.json
+        fields:
+          - { name: brand, label: Nama modul, widget: string, hint: "Mis. MetaInclusa. Dipakai di judul, breadcrumb dan sitasi." }
+          - { name: title, label: Judul halaman utama, widget: string }
+          - { name: seo_title, label: Judul untuk Google (tab browser), widget: string }
+          - { name: seo_description, label: Deskripsi untuk Google dan media sosial, widget: text, hint: "150–160 karakter, memuat kata kunci seperti meta-analisis, R, forest plot." }
+          - { name: hero_eyebrow, label: Teks kecil di atas judul, widget: string }
+          - { name: hero_intro, label: Paragraf pembuka, widget: text, hint: "Markdown satu baris: *miring*, **tebal**, [tautan](https://...)" }
+          - { name: why_title, label: "Judul bagian 'Mengapa'", widget: string }
+          - { name: why, label: "Bagian 'Mengapa' (tren SR/MA Indonesia)", widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { name: why_image, label: Grafik tren, widget: image, required: false }
+          - { name: why_caption, label: Keterangan grafik, widget: text, required: false }
+          - { name: about_r, label: "Bagian: Apa itu R?", widget: markdown, buttons: [bold, italic, link, code, bulleted-list, numbered-list], editor_components: [] }
+          - name: analogies
+            label: "Tiga kartu analogi (R, RStudio, paket)"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: key, label: Teks kecil (mis. alamat situs), widget: string }
+              - { name: text, label: Penjelasan, widget: text }
+          - name: compare
+            label: "Tabel R vs SPSS vs RevMan"
+            widget: list
+            summary: "{{fields.aspek}}"
+            fields:
+              - { name: aspek, label: Aspek, widget: string }
+              - { name: spss, label: SPSS, widget: string }
+              - { name: revman, label: RevMan, widget: string }
+              - { name: r, label: R, widget: string }
+          - { name: versions, label: "Bagian: Versi itu penting", widget: markdown, buttons: [bold, italic, link, code, bulleted-list], editor_components: [] }
+          - { name: tested_with, label: Kalimat versi paket yang diuji, widget: string, hint: "Perbarui setelah menguji ulang kode dengan versi paket terbaru." }
+          - { name: version, label: "Versi MetaInclusa (mis. 1.0, 1.1)", widget: string, hint: "Naikkan setiap rilis; samakan dengan sitasi dan riwayat versi." }
+          - { name: changelog, label: "Riwayat versi", widget: markdown, buttons: [bold, italic, link, code, bulleted-list], editor_components: [], hint: "Tambahkan baris baru di paling atas untuk setiap rilis." }
+          - { name: swim_teaser, label: "Bagian: SWiM (ringkasan di halaman utama)", widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { name: chooser_intro, label: "Kalimat pengantar 'Analisis apa yang saya perlukan?'", widget: string }
+          - { name: privacy_note, label: Catatan privasi alat, widget: string }
+          - name: citation
+            label: Cara mengutip MetaInclusa
+            widget: object
+            hint: "Jangan sebut nama jurnal sebelum terbit. Setelah artikel MetaInclusa terbit, ganti ketiga sitasi di bawah dengan sitasi artikel dan kosongkan Status."
+            fields:
+              - { name: status, label: Status, widget: text, required: false }
+              - { name: apa, label: APA, widget: text }
+              - { name: vancouver, label: Vancouver, widget: text }
+              - { name: bibtex, label: BibTeX, widget: text }
+          - name: teaching_banner
+            label: Banner di atas halaman Teaching
+            widget: object
+            fields:
+              - { name: show, label: Tampilkan banner, widget: boolean, default: true }
+              - { name: eyebrow, label: Teks kecil, widget: string }
+              - { name: title, label: Judul, widget: string }
+              - { name: text, label: Teks, widget: text }
+              - { name: button, label: Teks tombol, widget: string }
+          - name: faq
+            label: Pertanyaan yang sering diajukan (FAQ)
+            widget: list
+            summary: "{{fields.q}}"
+            hint: "Muncul di halaman utama dan dibaca Google sebagai FAQ."
+            fields:
+              - { name: q, label: Pertanyaan, widget: string }
+              - { name: a, label: Jawaban, widget: markdown, buttons: [bold, italic, link, code], editor_components: [] }
+          - { name: terms_title, label: "Judul bagian lisensi dan penafian", widget: string }
+          - { name: terms, label: "Bagian: lisensi, penafian, penggunaan AI, merek", widget: markdown, buttons: [bold, italic, link, code, bulleted-list], editor_components: [], hint: "Tampil di bagian bawah halaman utama MetaInclusa." }
+          - { name: updated, label: Terakhir diperbarui, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+
   # -------------------------------------------------------------------
   # NEWS (home page table)
   # -------------------------------------------------------------------
@@ -608,3 +678,75 @@ collections:
         label: Post
         widget: markdown
         hint: "Maths: $x^2$ inline or $$...$$ on its own line. Code: use the code block button."
+
+  # -------------------------------------------------------------------
+  # METAINCLUSA: tutorials on systematic review and meta-analysis with R
+  # Shown at /teaching/meta-analisis/<file name>/ ; see docs/METAINCLUSA-GUIDE.md
+  # -------------------------------------------------------------------
+  - name: metainclusa
+    label: "MetaInclusa: Tutorial"
+    label_singular: Tutorial
+    icon: school
+    folder: content/metainclusa
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{level}} · {{order}}. {{title}}{{draft | ternary(' (draf)', '')}}"
+    sortable_fields: [level, order, title]
+    view_groups:
+      - { label: Level, field: level }
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: short_title, label: Judul pendek (breadcrumb dan navigasi), widget: string, required: false }
+      - { name: description, label: Ringkasan (kartu dan Google), widget: text, hint: "Satu sampai dua kalimat, 120–160 karakter." }
+      - name: level
+        label: Level
+        widget: select
+        options:
+          - { label: "Dasar", value: dasar }
+          - { label: "Inti", value: inti }
+          - { label: "Lanjutan", value: lanjutan }
+          - { label: "Khusus", value: khusus }
+      - { name: order, label: Urutan dalam level, widget: number, value_type: int, hint: "1 = pertama" }
+      - { name: minutes, label: Perkiraan waktu baca (menit), widget: number, value_type: int, required: false }
+      - { name: packages, label: Paket R yang dipakai, widget: list, required: false }
+      - { name: keywords, label: Kata kunci pencarian, widget: list, required: false, hint: "Mis. meta-analisis prevalensi, metaprop" }
+      - name: script
+        label: Skrip R untuk diunduh
+        widget: file
+        required: false
+        media_folder: /public/uploads/files/metainclusa/r
+        public_folder: /uploads/files/metainclusa/r
+        hint: "File .R. Boleh juga hanya nama file yang sudah ada di folder itu, mis. 02-single-arm-proporsi.R"
+      - name: datasets
+        label: Dataset untuk diunduh
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { name: label, label: Nama tombol, widget: string }
+          - { name: file, label: File CSV, widget: file, media_folder: /public/uploads/files/metainclusa/data, public_folder: /uploads/files/metainclusa/data }
+      - name: generator
+        label: Contoh yang dibuka di Forest Plot Generator
+        widget: select
+        required: false
+        options:
+          - { label: "Prevalensi RVD (proporsi)", value: prevalensi_rvd_ppcm }
+          - { label: "LVEF awal (rerata satu kelompok)", value: lvef_ppcm_rerata }
+          - { label: "Keberhasilan prosedur ZF (RR)", value: zf_sukses_rr }
+          - { label: "LV tidak pulih (RR)", value: lv_tidak_pulih_rr }
+          - { label: "Akupunktur: memar (OR, MH)", value: akupunktur_memar }
+          - { label: "Akupunktur: hematoma (sel nol)", value: akupunktur_hematoma }
+          - { label: "GERD dan bipolar (gaya RevMan)", value: gerd_bipolar }
+          - { label: "Durasi prosedur ZF (MD)", value: zf_durasi_md }
+          - { label: "LVEF RVD vs non-RVD (MD)", value: lvef_rvd_md }
+          - { label: "Luaran komposit (HR)", value: komposit_hr }
+      - { name: source, label: Sitasi paper sumber data, widget: text, required: false, hint: "Markdown: judul jurnal boleh *miring*." }
+      - { name: source_doi, label: DOI paper sumber data, widget: string, required: false, hint: "Hanya DOI, mis. 10.1136/openhrt-2025-003253" }
+      - { name: updated, label: Terakhir diperbarui, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false }
+      - { name: draft, label: Draf (sembunyikan dari situs), widget: boolean, default: false }
+      - name: body
+        label: Isi tutorial
+        widget: markdown
+        hint: "Kode R: tombol code block, bahasa r. Rumus: $...$ atau $$...$$ di baris sendiri. Blok <figure> yang sudah ada boleh dibiarkan; gambar baru unggah ke public/uploads/images/metainclusa."

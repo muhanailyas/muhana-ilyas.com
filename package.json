@@ -8,7 +8,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "import:orcid": "node scripts/import-orcid.mjs"
+    "import:orcid": "node scripts/import-orcid.mjs",
+    "test:metainclusa": "node scripts/metainclusa-test.mjs && node scripts/metainclusa-test-nma.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

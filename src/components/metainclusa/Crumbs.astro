@@ -1,0 +1,11 @@
+---
+// Breadcrumb trail with BreadcrumbList structured data for search engines.
+import { crumbsLD } from '../../lib/metainclusa/site';
+interface Props { items: { name: string; url: string }[] }
+const { items } = Astro.props;
+const ld = crumbsLD(items, Astro.site);
+---
+<nav class="mn-crumbs" aria-label="Breadcrumb">
+  <ol>{items.map((it, i) => <li>{i < items.length - 1 ? <a href={it.url}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>)}</ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

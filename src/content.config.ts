@@ -166,4 +166,27 @@ const atlas = defineCollection({
   }),
 });
 
-export const collections = { news, publications, projects, skills, collaborators, repositories, teaching, blog, atlas };
+// MetaInclusa: Indonesian tutorials on systematic review and meta-analysis with R (Teaching > Meta-Analisis).
+// One Markdown file per tutorial in content/metainclusa; edited in Admin > MetaInclusa: Tutorial.
+const metainclusa = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './content/metainclusa' }),
+  schema: z.object({
+    title: z.string(),
+    short_title: opt(),
+    description: z.string(), // one or two sentences: card text and search-engine description
+    level: z.enum(['dasar', 'inti', 'lanjutan', 'khusus']),
+    order: optNum(),
+    minutes: optNum(),
+    packages: tags(),
+    keywords: tags(),
+    script: opt(), // file name in public/uploads/files/metainclusa/r/
+    datasets: z.array(z.object({ label: z.string(), file: z.string() })).nullish().transform((v) => v ?? []),
+    generator: opt(), // example dataset key opened in the embedded Forest Plot Generator
+    source: opt(), // citation of the paper the example data come from (markdown)
+    source_doi: opt(),
+    updated: z.coerce.date().nullish(),
+    draft: z.boolean().nullish().transform((v) => !!v),
+  }),
+});
+
+export const collections = { news, publications, projects, skills, collaborators, repositories, teaching, blog, atlas, metainclusa };

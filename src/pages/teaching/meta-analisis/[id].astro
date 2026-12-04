@@ -1,0 +1,147 @@
+---
+// One MetaInclusa tutorial (content/metainclusa/<id>.md). Markdown supports code blocks, LaTeX ($...$, $$...$$),
+// tables and figures. Edited in Admin > MetaInclusa: Tutorial.
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/metainclusa/Crumbs.astro';
+import MnNav from '../../../components/metainclusa/MnNav.astro';
+import CiteBox from '../../../components/metainclusa/CiteBox.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
+import { MN, BASE, LEVELS, OG_IMAGE, tutorials } from '../../../lib/metainclusa/site';
+import { mdInline, SITE } from '../../../lib/site';
+import '../../../styles/metainclusa.css';
+
+export async function getStaticPaths() {
+  const all = await tutorials();
+  return all.map((t, i) => ({ params: { id: t.id }, props: { t, prev: all[i - 1] ?? null, next: all[i + 1] ?? null, n: i + 1 } }));
+}
+type E = CollectionEntry<'metainclusa'>;
+const { t, prev, next, n } = Astro.props as { t: E; prev: E | null; next: E | null; n: number };
+const { Content, headings } = await render(t);
+const d = t.data;
+const toc = headings.filter((h) => h.depth === 2);
+const R = '/uploads/files/metainclusa/r/';
+// Figures that also exist with Indonesian labels (name-id.webp): readers can switch the label language
+const IMG_DIR = path.join(process.cwd(), 'public/uploads/images/metainclusa');
+const idTwins = fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR).filter((f) => f.endsWith('-id.webp')).map((f) => f.slice(0, -8)) : [];
+const DATA = '/uploads/files/metainclusa/data/';
+// The admin file widget stores full paths (/uploads/...); hand-written entries may give only the file name.
+const href = (base: string, f: string) => (f.startsWith('/') || f.startsWith('http') ? f : base + f);
+const pageUrl = new URL(`${BASE}/${t.id}/`, Astro.site).toString();
+const ld = {
+  '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.title, description: d.description, inLanguage: 'id',
+  url: pageUrl, isAccessibleForFree: true, learningResourceType: 'Tutorial', educationalLevel: LEVELS[d.level].label,
+  keywords: [...d.keywords, 'meta-analisis', 'R', 'systematic review'].join(', '),
+  author: { '@type': 'Person', name: SITE.full_name, url: Astro.site?.toString() },
+  publisher: { '@type': 'Person', name: SITE.full_name },
+  isPartOf: { '@type': 'Course', name: MN.title, url: new URL(`${BASE}/`, Astro.site).toString() },
+  ...(d.updated ? { dateModified: d.updated.toISOString() } : {}),
+  ...(d.source_doi ? { citation: `https://doi.org/${d.source_doi}` } : {}),
+};
+---
+<Base title={`${d.title} | ${MN.brand}`} description={d.description} lang="id" katex type="article" image={OG_IMAGE}>
+  <Fragment slot="head">
+    <meta property="og:locale" content="id_ID" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Crumbs items={[{ name: 'Teaching', url: '/teaching/' }, { name: MN.brand, url: `${BASE}/` }, { name: d.short_title ?? d.title, url: `${BASE}/${t.id}/` }]} />
+  <article>
+    <p class="eyebrow">Tutorial {String(n).padStart(2, '0')} · Level {LEVELS[d.level].label}</p>
+    <h1 class="page-title">{d.title}</h1>
+    <p class="page-intro">{d.description}</p>
+    <p class="mn-meta">
+      {d.minutes && <span>± {d.minutes} menit</span>}
+      {d.packages.length > 0 && <span>Paket: {d.packages.map((p, i) => <>{i > 0 && ', '}<code>{p}</code></>)}</span>}
+      {d.updated && <span>Diperbarui {d.updated.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>}
+    </p>
+    {(d.script || d.datasets.length > 0) && (
+      <p class="mn-downloads">
+        {d.script && <a class="textbtn" href={href(R, d.script)} download>Unduh skrip R</a>}
+        {d.datasets.map((ds) => <a class="textbtn" href={href(DATA, ds.file)} download>Data: {ds.label}</a>)}
+        {d.generator && <a class="textbtn" href={`${BASE}/forest-plot/?data=${d.generator}`}>Buka di generator</a>}
+      </p>
+    )}
+    <MnNav />
+    {toc.length > 2 && (
+      <details class="mn-toc" open>
+        <summary>Isi halaman</summary>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    )}
+    <div class="prose" data-id-twins={JSON.stringify(idTwins)}><Content /></div>
+
+    {d.generator && (
+      <details class="mn-try" id="coba" data-try={d.generator}>
+        <summary>Coba sendiri tanpa R: Forest Plot Generator (beta) dengan data tutorial ini</summary>
+        <div data-gen-root><p class="meta">Memuat generator…</p></div>
+      </details>
+    )}
+
+    {d.source && (
+      <section class="mn-source" aria-labelledby="h-src">
+        <h2 id="h-src">Sumber data dan sitasi</h2>
+        <p set:html={mdInline(d.source)} />
+        {d.source_doi && <p><a href={`https://doi.org/${d.source_doi}`} rel="noopener" target="_blank">https://doi.org/{d.source_doi}</a></p>}
+        <p class="meta">Bila metode di tutorial ini membantu penelitian Anda, mohon kutip paper sumber data di atas dan MetaInclusa.</p>
+      </section>
+    )}
+    <CiteBox level={3} heading="Kutip MetaInclusa" />
+  </article>
+
+  <nav class="mn-pager" aria-label="Tutorial sebelum dan berikutnya">
+    <div>{prev && <a href={`${BASE}/${prev.id}/`}><span>&larr; Sebelumnya</span>{prev.data.short_title ?? prev.data.title}</a>}</div>
+    <div class="next">{next && <a href={`${BASE}/${next.id}/`}><span>Berikutnya &rarr;</span>{next.data.short_title ?? next.data.title}</a>}</div>
+  </nav>
+  <p class="meta section"><a href={`${BASE}/#jalur-belajar`}>&larr; Semua tutorial</a> · {MN.tested_with}</p>
+</Base>
+
+<script>
+  // Copy buttons on code blocks
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'textbtn copy-code'; b.textContent = 'Salin';
+    b.addEventListener('click', () => {
+      navigator.clipboard?.writeText(pre.querySelector('code')?.innerText ?? pre.innerText);
+      b.textContent = 'Tersalin ✓'; setTimeout(() => (b.textContent = 'Salin'), 1800);
+    });
+    pre.appendChild(b);
+  });
+  // Figure label language: English (ready for journals) or Indonesian (theses, slides).
+  // The choice applies to every figure on the page and is remembered.
+  const twins = new Set<string>(JSON.parse(document.querySelector('.prose')?.getAttribute('data-id-twins') || '[]'));
+  const bars: HTMLElement[] = [];
+  const setFigLang = (l: string) => {
+    bars.forEach((bar) => {
+      const img = bar.parentElement?.querySelector('img');
+      if (img) img.src = l === 'id' ? (img.dataset.srcId as string) : (img.dataset.srcEn as string);
+      bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.l === l)));
+    });
+    try { localStorage.setItem('mi-figlang', l); } catch {}
+  };
+  document.querySelectorAll<HTMLImageElement>('.prose figure img').forEach((img) => {
+    const src = img.getAttribute('src') || '';
+    const m = src.match(/\/metainclusa\/([^/]+)\.webp$/);
+    if (!m || !twins.has(m[1])) return;
+    img.dataset.srcEn = src; img.dataset.srcId = src.replace(/\.webp$/, '-id.webp');
+    const bar = document.createElement('div');
+    bar.className = 'mn-figlang'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Bahasa label gambar');
+    bar.innerHTML = '<span>Label gambar:</span><button type="button" data-l="en" aria-pressed="true">English (untuk jurnal)</button><button type="button" data-l="id" aria-pressed="false">Indonesia</button>';
+    bar.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b?.dataset.l) setFigLang(b.dataset.l); });
+    img.closest('figure')?.prepend(bar); bars.push(bar);
+  });
+  try { if (bars.length && localStorage.getItem('mi-figlang') === 'id') setFigLang('id'); } catch {}
+  // Embedded generator: loaded only when the reader opens it
+  const tryBox = document.querySelector<HTMLDetailsElement>('[data-try]');
+  const loadTry = async () => {
+    if (!tryBox || !tryBox.open || tryBox.dataset.loaded) return;
+    tryBox.dataset.loaded = '1';
+    const { mountGenerator } = await import('../../../lib/metainclusa/generator-ui.mjs');
+    mountGenerator(tryBox.querySelector('[data-gen-root]') as HTMLElement, { dataset: tryBox.dataset.try, compact: true });
+  };
+  if (tryBox) {
+    if (location.hash === '#coba') tryBox.open = true;   // link: .../single-arm-proporsi/#coba
+    tryBox.addEventListener('toggle', loadTry);
+    loadTry();
+  }
+</script>

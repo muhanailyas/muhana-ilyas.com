@@ -3,6 +3,8 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { fmtDate, mdInline, pageText } from '../lib/site';
+import { MN, BASE, HERO_SVG } from '../lib/metainclusa/site';
+import '../styles/metainclusa.css';
 
 const items = (await getCollection('teaching', (t) => !t.data.hidden)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const today = new Date();
@@ -15,6 +17,17 @@ const kindLabel: Record<string, string> = { course: 'Course', talk: 'Talk', work
 <Base title={text.title} description="Courses, talks and workshops.">
   <h1 class="page-title">{text.title}</h1>
   {text.intro && <p class="page-intro" set:html={text.intro} />}
+  {MN.teaching_banner?.show && (
+    <section class="mn-banner" aria-labelledby="mn-banner-title" lang="id">
+      <Fragment set:html={HERO_SVG} />
+      <div>
+        <p class="eyebrow">{MN.teaching_banner.eyebrow}</p>
+        <h2 id="mn-banner-title"><a href={`${BASE}/`} style="color:inherit">{MN.teaching_banner.title}</a></h2>
+        <p>{MN.teaching_banner.text}</p>
+        <p class="mn-actions"><a class="btn" href={`${BASE}/`}>{MN.teaching_banner.button}</a><a class="btn-plain" href={`${BASE}/forest-plot/`}>Forest Plot Generator &rarr;</a><a class="btn-plain" href={`${BASE}/kalkulator/`}>Kalkulator &rarr;</a></p>
+      </div>
+    </section>
+  )}
   {[{ label: 'Upcoming', list: upcoming }, { label: 'Past', list: past }].filter((g) => g.list.length).map((g) => (
     <section style="margin-bottom:2.5rem">
       <h2 class="group-title">{g.label}</h2>

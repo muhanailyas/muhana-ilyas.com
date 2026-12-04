@@ -1,0 +1,30 @@
+---
+// Shared frame for the MetaInclusa interactive tools (wide layout, structured data as a free web application).
+import Base from '../../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import MnNav from './MnNav.astro';
+import CiteBox from './CiteBox.astro';
+import { MN, BASE, OG_IMAGE } from '../../lib/metainclusa/site';
+import { SITE } from '../../lib/site';
+import '../../styles/metainclusa.css';
+interface Props { title: string; seoTitle?: string; description: string; slug: string; beta?: boolean; katex?: boolean; intro?: string }
+const { title, seoTitle, description, slug, beta = false, katex = false, intro } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: `${title} (${MN.brand})`, description, inLanguage: 'id',
+  applicationCategory: 'HealthApplication', operatingSystem: 'Browser', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'IDR' },
+  url: new URL(`${BASE}/${slug}/`, Astro.site).toString(), author: { '@type': 'Person', name: SITE.full_name },
+};
+---
+<Base title={seoTitle ?? `${title} | ${MN.brand}`} description={description} lang="id" wide katex={katex} image={OG_IMAGE}>
+  <Fragment slot="head">
+    <meta property="og:locale" content="id_ID" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Crumbs items={[{ name: 'Teaching', url: '/teaching/' }, { name: MN.brand, url: `${BASE}/` }, { name: title, url: `${BASE}/${slug}/` }]} />
+  <h1 class="page-title">{title}{beta && <span class="mn-beta">beta</span>}</h1>
+  {intro && <p class="page-intro">{intro}</p>}
+  <MnNav />
+  <slot />
+  <div style="max-width:50rem"><CiteBox level={3} heading="Kutip MetaInclusa bila memakai alat ini" /></div>
+</Base>

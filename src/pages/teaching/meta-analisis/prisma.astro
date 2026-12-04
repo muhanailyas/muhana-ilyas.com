@@ -1,0 +1,14 @@
+---
+import ToolPage from '../../../components/metainclusa/ToolPage.astro';
+import { BASE } from '../../../lib/metainclusa/site';
+---
+<ToolPage title="Diagram Alir PRISMA 2020" seoTitle="Generator Diagram PRISMA 2020 Bahasa Indonesia Gratis (MetaInclusa)" slug="prisma" beta
+  description="Buat diagram alir PRISMA 2020 gratis, berlabel bahasa Inggris (untuk jurnal) atau Indonesia: database, register dan metode lain, dengan pemeriksaan konsistensi angka otomatis. Unduh SVG atau PNG."
+  intro="Isi jumlah rekaman pada setiap tahap. Alat ini memeriksa apakah angkanya konsisten, lalu menggambar diagram sesuai templat PRISMA 2020 (Page dkk., BMJ 2021).">
+  <div id="mn-prisma"><p class="meta">Memuat…</p></div>
+  <p class="meta" style="margin-top:1rem">Pilih <em>Bahasa label gambar: English</em> untuk naskah jurnal. Teks kotak mengikuti templat diagram alir PRISMA 2020 (Page MJ dkk. BMJ 2021;372:n71; dirilis dengan lisensi CC BY 4.0); versi Indonesia adalah terjemahan MetaInclusa. Templat resmi juga tersedia di <a href="https://www.prisma-statement.org/" rel="noopener" target="_blank">prisma-statement.org</a> dan paket R <code>PRISMA2020</code>. Panduan lengkap: <a href={`${BASE}/risiko-bias-prisma/`}>Risiko bias dan PRISMA</a>.</p>
+</ToolPage>
+<script>
+  import { mountPRISMA } from '../../../lib/metainclusa/tools-ui.mjs';
+  mountPRISMA(document.getElementById('mn-prisma') as HTMLElement);
+</script>

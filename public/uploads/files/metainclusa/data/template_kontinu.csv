@@ -1,0 +1,4 @@
+studi,tahun,mean_intervensi,sd_intervensi,n_intervensi,mean_kontrol,sd_kontrol,n_kontrol,subgrup
+Penulis A 2019,2019,12.5,3.1,30,14.2,3.4,31,RCT
+Penulis B 2020,2020,11.8,2.9,45,13.9,3.0,44,RCT
+Penulis C 2022,2022,13.0,4.2,60,13.6,4.0,58,Kohort

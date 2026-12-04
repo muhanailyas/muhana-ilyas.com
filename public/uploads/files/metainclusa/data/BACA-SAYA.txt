@@ -1,0 +1,31 @@
+MetaInclusa: dataset latihan meta-analisis
+https://muhana-ilyas.com/teaching/meta-analisis/
+
+Angka dalam berkas ini diekstraksi dari gambar dan tabel artikel yang telah terbit, untuk tujuan
+pendidikan. Teks, tabel, dan gambar asli artikel tidak disalin; hak ciptanya tetap milik penulis atau
+penerbit. Bila dipakai, kutip artikel sumbernya:
+
+prevalensi_rvd_ppcm.csv, lvef_rvd_md.csv, lv_tidak_pulih_rr.csv, komposit_hr.csv, lvef_ppcm_rerata.csv
+  Wijayanto MA, Tristan CD, Lukas GA, Rahma AA, Ilyas MF, Myrtha R, Muliawan HS, Siswanto BB.
+  Open Heart. 2025;12(2):e003253. doi:10.1136/openhrt-2025-003253
+  (lvef_ppcm_rerata.csv berasal dari Tabel 1 dan bukan analisis yang dipublikasikan)
+zf_sukses_rr.csv, zf_durasi_md.csv
+  Irnizarifka, Tristan CD, Wijayanto MA, dkk. Narra J. 2025;5(2):e2094. doi:10.52225/narraj.v5i2.2094
+akupunktur_efek_samping.csv
+  Nurwati I, Tristan CD, Modesty K, dkk. Med Acupunct. 2025;37(4):281-91. doi:10.1177/19336586251360119
+gerd_bipolar.csv
+  Nurita R, Faturohman A, Santoso FM, Magdalena B, Ilyas MF. Middle East J Dig Dis. 2025;17(1):68-75. doi:10.34172/mejdd.2025.411
+hit_hcm_kontinu.csv, hit_hcm_biner.csv
+  Cantika CC, Wiradiharja MNHR, Fahreza L, dkk. Egypt Heart J. 2025;77:45. doi:10.1186/s43044-025-00642-2
+nma_senn2013_dua_lengan.csv
+  Data bawaan paket R netmeta (Senn S, dkk. Stat Methods Med Res. 2013;22:169-89), tanpa satu studi tiga lengan.
+template_*.csv
+  Templat kosong (angka rekaan) untuk diisi dengan data Anda.
+
+Lisensi
+  Skrip R MetaInclusa: MIT. Teks tutorial dan gambar buatan MetaInclusa: CC BY 4.0.
+  nma_senn2013_dua_lengan.csv diturunkan dari data paket R netmeta (GPL-2 | GPL-3) dan
+  dibagikan ulang dengan atribusi di bawah lisensi yang sama.
+
+Penafian
+  Data latihan ini untuk belajar. Untuk penelitian, selalu ambil angka dari artikel asli.

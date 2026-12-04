@@ -1,0 +1,20 @@
+no,domain,luaran,studi,desain,pembanding,kejadian_hit,n_hit,kejadian_pemb,n_pemb,p_publikasi
+1,Aritmia,Non-SVT (periode kontrol),MacNamara 2023,RCT,HIT vs MIT,1,7,3,8,0.326
+2,Aritmia,Non-SVT (periode latihan),MacNamara 2023,RCT,HIT vs MIT,2,7,2,8,0.876
+3,Aritmia,Non-SVT (pasca-latihan),MacNamara 2023,RCT,HIT vs MIT,1,7,3,8,0.326
+4,Aritmia,SVT (periode kontrol),MacNamara 2023,RCT,HIT vs MIT,0,7,1,8,0.702
+5,Aritmia,SVT (periode latihan),MacNamara 2023,RCT,HIT vs MIT,0,7,1,8,0.702
+6,Aritmia,SVT (pasca-latihan),MacNamara 2023,RCT,HIT vs MIT,1,7,1,8,0.919
+7,Aritmia,Takikardia ventrikel menetap,MacNamara 2023,RCT,HIT vs MIT,0,7,0,8,NA
+8,Aritmia,Fibrilasi ventrikel,MacNamara 2023,RCT,HIT vs MIT,0,7,0,8,NA
+9,Aritmia,VEB sering/polimorfik,Pelliccia 2020,Kohort retrospektif,Tetap berlatih vs berhenti,1,27,6,61,0.346
+10,Aritmia,NSVT (EKG 24 jam),Pelliccia 2020,Kohort retrospektif,Tetap berlatih vs berhenti,3,27,9,61,0.647
+11,Aritmia,NSVT,Dejgaard 2018,Potong lintang,Atlet vs non-atlet,10,44,15,77,0.672
+12,Aritmia,Sinkop,Pelliccia 2020,Kohort retrospektif,Tetap berlatih vs berhenti,4,27,5,61,0.351
+13,Aritmia,Sinkop aritmik (non-ICD),Lampert 2023,Kohort,Vigorous vs non-vigorous,7,699,8,961,0.720
+14,Aritmia,Sinkop aritmik (ICD),Lampert 2023,Kohort,Vigorous vs non-vigorous,15,699,19,961,0.811
+15,Aritmia,Syok ICD tepat,Lampert 2023,Kohort,Vigorous vs non-vigorous,8,699,11,961,1.000
+16,Henti jantung & kematian,Henti jantung tertunda (aborted),MacNamara 2023,RCT,HIT vs MIT,0,7,0,8,NA
+17,Henti jantung & kematian,Henti jantung,Dejgaard 2018,Potong lintang,Atlet vs non-atlet,1,44,2,77,0.912
+18,Henti jantung & kematian,Henti jantung,Lampert 2023,Kohort,Vigorous vs non-vigorous,4,699,2,961,0.242
+19,Henti jantung & kematian,Kematian,Lampert 2023,Kohort,Vigorous vs non-vigorous,4,699,8,961,0.539

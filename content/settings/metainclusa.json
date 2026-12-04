@@ -1,0 +1,127 @@
+{
+  "brand": "MetaInclusa",
+  "title": "MetaInclusa: Systematic Review & Meta-Analisis dengan R",
+  "seo_title": "Tutorial Meta-Analisis dengan R Bahasa Indonesia (MetaInclusa)",
+  "seo_description": "Panduan gratis berbahasa Indonesia untuk dokter dan tenaga kesehatan: instalasi R, meta-analisis single-arm, dua kelompok, leave-one-out, subgrup, meta-regresi, network meta-analysis, SWiM, kalkulator SE ke SD, dan Forest Plot Generator, dengan data nyata dari paper terbit.",
+  "hero_eyebrow": "Gratis · Bahasa Indonesia · Data nyata · Kode teruji",
+  "hero_intro": "Panduan langkah demi langkah untuk tenaga kesehatan Indonesia: dari memasang R sampai *network meta-analysis*. Setiap contoh memakai data dari paper yang sudah terbit, setiap kode sudah dijalankan, dan setiap rumus dijelaskan dengan bahasa sehari-hari.",
+  "why_title": "Mengapa MetaInclusa?",
+  "why": "Jumlah systematic review dan meta-analisis berafiliasi Indonesia yang terindeks PubMed naik dari **15 pada 2015 menjadi 615 pada 2025**, sekitar 41 kali lipat, jauh lebih cepat daripada pertumbuhan global (2,4 kali). Porsinya terhadap seluruh SR/MA dunia naik dari 0,08% menjadi 1,27%.\n\nAntusiasme ini perlu diimbangi kualitas metode: pemilihan model yang tepat, pelaporan heterogenitas dan interval prediksi, analisis sensitivitas, dan kode yang dapat diulang. Sementara itu, sebagian besar panduan meta-analisis dengan R tersedia dalam bahasa Inggris. MetaInclusa hadir untuk menjembatani kesenjangan tersebut: gratis, berbahasa Indonesia, dan memakai contoh nyata.",
+  "why_image": "/uploads/images/metainclusa/tren-srma-indonesia-pubmed.webp",
+  "why_caption": "Rekaman PubMed bertipe publikasi systematic review atau meta-analisis dengan afiliasi Indonesia (batang) dan porsinya dari seluruh dunia (garis). Penelusuran 3 Desember 2026.",
+  "about_r": "**R adalah bahasa pemrograman untuk statistik.** Kalau SPSS ibarat mesin dengan tombol-tombol yang sudah ditentukan, R ibarat menulis resep: langkah analisis ditulis sebagai teks, lalu komputer menjalankannya persis sama setiap kali. Karena berupa teks, analisis Anda dapat disimpan, diperiksa pembimbing atau reviewer, dan diulang oleh siapa pun. Inilah yang disebut analisis yang *reproducible*.\n\nR gratis dan terbuka. Untuk meta-analisis, paket `meta` (Guido Schwarzer) dan `metafor` (Wolfgang Viechtbauer) dikembangkan oleh ahli metodologi dan termasuk perangkat yang paling banyak dirujuk di literatur.\n\nAnda **tidak perlu menjadi programmer.** Di situs ini setiap analisis sudah ditulis lengkap: salin, tempel, ganti data, lalu jalankan.",
+  "analogies": [
+    {
+      "title": "R = mesinnya",
+      "key": "r-project.org",
+      "text": "Program inti yang menghitung. Bisa dipakai sendiri, tetapi tampilannya polos, seperti mesin mobil tanpa dasbor."
+    },
+    {
+      "title": "RStudio = dasbornya",
+      "key": "posit.co",
+      "text": "Jendela kerja yang nyaman: tempat menulis skrip, melihat data, grafik, dan hasil. RStudio menjalankan R di belakang layar, jadi R harus dipasang lebih dulu."
+    },
+    {
+      "title": "Paket = aplikasi di HP",
+      "key": "install.packages()",
+      "text": "Tambahan fungsi untuk tugas tertentu: meta untuk meta-analisis, metafor untuk analisis lanjut, netmeta untuk NMA. Pasang sekali, buka (library) setiap sesi."
+    }
+  ],
+  "compare": [
+    {
+      "aspek": "Biaya",
+      "spss": "Lisensi berbayar",
+      "revman": "Gratis untuk penggunaan akademik (dengan ketentuan lisensi)",
+      "r": "Gratis, terbuka"
+    },
+    {
+      "aspek": "Cara pakai",
+      "spss": "Klik menu",
+      "revman": "Klik menu",
+      "r": "Tulis atau tempel skrip"
+    },
+    {
+      "aspek": "Meta-analisis dua kelompok",
+      "spss": "Ada (sejak versi 28)",
+      "revman": "Ya, fitur utama",
+      "r": "Ya, sangat lengkap"
+    },
+    {
+      "aspek": "Single-arm (prevalensi, rerata satu kelompok)",
+      "spss": "Terbatas",
+      "revman": "Tidak langsung",
+      "r": "Ya (metaprop, metamean)"
+    },
+    {
+      "aspek": "Meta-regresi, network meta-analysis, DTA bivariat",
+      "spss": "Sebagian",
+      "revman": "Umumnya perlu perangkat lain",
+      "r": "Ya (metareg, netmeta, mada)"
+    },
+    {
+      "aspek": "Kustomisasi gambar",
+      "spss": "Terbatas",
+      "revman": "Format baku",
+      "r": "Hampir semua bisa diatur: kolom, warna, label bahasa Indonesia, resolusi 300–600 dpi"
+    },
+    {
+      "aspek": "Analisis dapat diulang persis",
+      "spss": "Bila memakai sintaks",
+      "revman": "Tersimpan dalam file review",
+      "r": "Ya: satu skrip = satu analisis yang dapat dibagikan"
+    }
+  ],
+  "versions": "R dan paketnya terus diperbarui. Versi R terbaru saat panduan ini ditulis adalah **R 4.6.2**; paket `meta` versi **9.0-0** (13 November 2026). Hasil dan bahkan nama argumen bisa berubah antarversi. Contoh nyata dari data di situs ini:\n\n- Interval prediksi selisih LVEF pada Wijayanto dkk. (2025) adalah **[−23,51; 1,63]** dengan `meta` versi lama, tetapi **[−22,58; 0,70]** dengan `meta` ≥ 8, karena derajat bebasnya berubah dari *k* − 2 (Higgins dkk. 2009) menjadi *k* − 1 (Veroniki dkk. 2019).\n- OR hematoma pada akupunktur (Nurwati dkk. 2025) adalah **1,43** dengan pengaturan lama, tetapi **1,48** di `meta` 9.0 karena koreksi sel nol pada Mantel-Haenszel tidak lagi dipakai secara bawaan.\n\nKeduanya benar, hanya pengaturannya berbeda. Karena itu **selalu tulis versi R dan paket di bagian Metode**, misalnya: *\"Analyses were performed in R version 4.6.2 using the meta package (version 9.0-0).\"* Cek versi dengan `R.version.string` dan `packageVersion(\"meta\")`.",
+  "tested_with": "Kode diuji dengan paket meta 9.0-0, metafor 5.2-1 dan netmeta 2.9-0 (Desember 2026).",
+  "version": "1.0",
+  "changelog": "- **Versi 1.0 (Desember 2026)**: rilis publik pertama. 23 tutorial, 20 skrip R dan fungsi `forest_id()` untuk label gambar bahasa Indonesia, 16 dataset, 16 kalkulator, Forest Plot Generator, alat network meta-analysis, plot risiko bias, dan diagram PRISMA 2020. Semua gambar tersedia berlabel bahasa Inggris (untuk jurnal) dan Indonesia. Mesin web diuji terhadap paket R meta 9.0-0 dan netmeta 2.9-0.\n\nMetaInclusa diperbarui ketika paket R, pedoman pelaporan, atau rekomendasi metode berubah. Setiap pembaruan diuji ulang terhadap R dan dicatat di sini. Saat mengutip, sebutkan versi yang Anda pakai.",
+  "swim_teaser": "Tidak semua *systematic review* bisa dimeta-analisis: studinya terlalu sedikit, desainnya beragam, atau luarannya diukur berbeda. Tanpa meta-analisis, review sering berakhir sebagai daftar ringkasan studi yang sulit dibaca. **SWiM (Synthesis Without Meta-analysis)** memberi cara yang sistematis dan transparan untuk menyintesis hasil tanpa menggabungkan angka, misalnya dengan ukuran efek standar, *vote counting* berdasarkan arah efek, dan *effect direction plot*. Contohnya memakai review latihan intensitas tinggi pada kardiomiopati hipertrofik.",
+  "chooser_intro": "Belum yakin tutorial mana yang Anda perlukan? Jawab dua pertanyaan berikut.",
+  "privacy_note": "Forest Plot Generator dan kalkulator berjalan sepenuhnya di browser Anda. Data yang Anda tempel tidak dikirim ke server mana pun.",
+  "citation": {
+    "status": "Artikel ilmiah yang memperkenalkan MetaInclusa sedang dalam proses telaah sejawat (*peer review*) di jurnal ilmiah. Sampai artikel terbit, kutip situs ini sebagai berikut; sitasi artikel akan ditambahkan di sini setelah terbit.",
+    "apa": "Ilyas, M. F. (2026). MetaInclusa (Versi 1.0): Panduan dan alat systematic review dan meta-analisis dengan R untuk tenaga kesehatan Indonesia [Situs web]. https://muhana-ilyas.com/teaching/meta-analisis/",
+    "vancouver": "Ilyas MF. MetaInclusa versi 1.0: panduan dan alat systematic review dan meta-analisis dengan R untuk tenaga kesehatan Indonesia [Internet]. 2026 [dikutip tgl bln thn]. Tersedia dari: https://muhana-ilyas.com/teaching/meta-analisis/",
+    "bibtex": "@misc{ilyas2026metainclusa,\n  author       = {Ilyas, Muhana Fawwazy},\n  title        = {{MetaInclusa}: Panduan dan alat systematic review dan meta-analisis dengan {R} untuk tenaga kesehatan Indonesia},\n  year         = {2026},\n  version      = {1.0},\n  howpublished = {\\url{https://muhana-ilyas.com/teaching/meta-analisis/}},\n  note         = {Diakses tanggal ...}\n}"
+  },
+  "teaching_banner": {
+    "show": true,
+    "eyebrow": "Baru · Gratis · Bahasa Indonesia",
+    "title": "MetaInclusa: Systematic Review & Meta-Analisis dengan R",
+    "text": "Panduan langkah demi langkah untuk tenaga kesehatan Indonesia, dari instalasi R sampai network meta-analysis, dengan data nyata dari paper yang sudah terbit, kalkulator konversi dan Forest Plot Generator.",
+    "button": "Mulai belajar"
+  },
+  "faq": [
+    {
+      "q": "Apakah saya harus bisa coding untuk memakai R?",
+      "a": "Tidak. Setiap tutorial berisi skrip lengkap yang dapat disalin. Anda cukup mengganti nama file data dan menekan *Run*. Mulailah dari tutorial [Instalasi](/teaching/meta-analisis/instalasi/) dan [Dasar R dalam 30 menit](/teaching/meta-analisis/dasar-r/)."
+    },
+    {
+      "q": "Komputer saya tidak bisa memasang R. Ada alternatif?",
+      "a": "Ada. **Posit Cloud** (posit.cloud) menyediakan RStudio di browser dan memiliki paket gratis dengan batas jam per bulan. Untuk analisis cepat tanpa R sama sekali, gunakan [Forest Plot Generator](/teaching/meta-analisis/forest-plot/) di situs ini, lalu ulangi di R untuk naskah final."
+    },
+    {
+      "q": "Berapa jumlah studi minimal untuk meta-analisis?",
+      "a": "Secara teknis dua studi sudah dapat digabung. Namun estimasi heterogenitas (τ²) tidak stabil bila studi kurang dari sekitar lima, dan uji asimetri funnel (Egger, Begg) baru bermakna bila ada ≥ 10 studi. Bila studi terlalu sedikit atau terlalu beragam, pertimbangkan [SWiM](/teaching/meta-analisis/swim/)."
+    },
+    {
+      "q": "Model efek tetap atau efek acak?",
+      "a": "Pilih berdasarkan pertimbangan konseptual sebelum melihat hasil, bukan semata-mata dari nilai I². Bila studi berbeda populasi, dosis, atau desain (hal yang umum dalam penelitian klinis), model efek acak lebih sesuai. Lihat [Konsep inti meta-analisis](/teaching/meta-analisis/konsep-meta-analisis/)."
+    },
+    {
+      "q": "Hasil Forest Plot Generator sedikit berbeda dari R saya. Mengapa?",
+      "a": "Biasanya karena pengaturan atau versi paket (lihat bagian *Versi itu penting*). Mesin generator diuji terhadap paket `meta` 9.0-0 pada lebih dari 1.500 angka. Perbedaan kecil di desimal keempat dapat terjadi pada penaksir Paule-Mandel karena R berhenti pada toleransi numerik tertentu."
+    },
+    {
+      "q": "Apakah data yang saya tempel di generator disimpan?",
+      "a": "Tidak. Semua perhitungan berjalan di browser Anda dan tidak ada data yang dikirim ke server."
+    },
+    {
+      "q": "Bolehkah saya memakai kode dan data contoh di situs ini?",
+      "a": "Boleh, untuk belajar, mengajar, maupun penelitian. Kode berlisensi MIT, sedangkan teks dan gambar berlisensi CC BY 4.0 (lihat bagian *Lisensi, penafian, dan transparansi*). Mohon kutip MetaInclusa beserta versinya (lihat *Cara mengutip*) dan paper sumber data yang tercantum di setiap tutorial. Untuk penelitian Anda sendiri, selalu ambil angka dari artikel asli, bukan dari data latihan."
+    }
+  ],
+  "terms_title": "Lisensi, penafian, dan transparansi",
+  "terms": "- **Lisensi.** Kode R dan kode alat web MetaInclusa dirilis dengan lisensi MIT: bebas dipakai, diubah, dan dibagikan dengan menyertakan pemberitahuan lisensi. Teks tutorial dan gambar buatan MetaInclusa dirilis dengan lisensi [Creative Commons Atribusi 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.id): bebas dipakai ulang dengan menyebut sumber.\n- **Data contoh.** Angka dalam berkas data diekstraksi dari artikel yang telah terbit (lihat *Sumber data contoh*) untuk tujuan pendidikan. MetaInclusa tidak menyalin teks, tabel, atau gambar asli artikel; analisis dihitung ulang dan gambar dibuat ulang dari angka. Hak cipta artikel tetap milik penulis atau penerbitnya. Data `nma_senn2013_dua_lengan.csv` berasal dari paket R `netmeta` (lisensi GPL-2 | GPL-3).\n- **Penafian.** MetaInclusa adalah sumber belajar, bukan nasihat klinis dan bukan pengganti konsultasi statistik. Alat web disediakan apa adanya; untuk naskah, jalankan ulang analisis di R dan laporkan versi paket yang dipakai. Temukan kesalahan? Mohon kabari penulis agar segera diperbaiki.\n- **Penggunaan AI.** Draf teks, kode, dan alat MetaInclusa disusun dengan bantuan model bahasa (Claude, Anthropic). Semua kode telah dijalankan, hasil mesin web diuji terhadap paket R `meta` dan `netmeta`, angka data contoh dicocokkan dengan hasil yang dipublikasikan, dan seluruh isi ditinjau serta menjadi tanggung jawab penulis.\n- **Merek.** R, RStudio, SPSS, RevMan, Excel, dan nama perangkat lunak lain adalah merek milik pemiliknya masing-masing dan disebut hanya untuk identifikasi. MetaInclusa tidak berafiliasi dengan pemilik merek tersebut.",
+  "updated": "2026-12-04"
+}

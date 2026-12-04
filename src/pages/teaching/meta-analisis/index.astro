@@ -1,0 +1,219 @@
+---
+// MetaInclusa hub: what R is, why versions matter, a chooser, the learning path, tools, SWiM,
+// example data sources and how to cite. Texts: Admin > MetaInclusa: halaman utama dan pengaturan.
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/metainclusa/Crumbs.astro';
+import MnNav from '../../../components/metainclusa/MnNav.astro';
+import CiteBox from '../../../components/metainclusa/CiteBox.astro';
+import { MN, BASE, LEVELS, TOOLS, ICONS, HERO_SVG, PAPERS, OG_IMAGE, tutorials } from '../../../lib/metainclusa/site';
+import { md, mdInline, SITE } from '../../../lib/site';
+import '../../../styles/metainclusa.css';
+
+const all = await tutorials();
+const byLevel = Object.entries(LEVELS).map(([key, v]) => ({ key, ...v, items: all.filter((t) => t.data.level === key) }));
+const nPapers = PAPERS.length;
+const url = (id: string) => `${BASE}/${id}/`;
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Course', name: MN.title, description: MN.seo_description, inLanguage: 'id',
+    isAccessibleForFree: true, educationalLevel: 'Pemula sampai lanjutan',
+    provider: { '@type': 'Person', name: SITE.full_name, url: Astro.site?.toString() },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'IDR', category: 'Free' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT12H' },
+    teaches: ['Meta-analisis dengan R', 'Forest plot', 'Heterogenitas', 'Meta-regresi', 'Network meta-analysis', 'Synthesis Without Meta-analysis (SWiM)'],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: MN.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '') } })),
+  },
+];
+---
+<Base title={MN.seo_title} description={MN.seo_description} image={OG_IMAGE} lang="id">
+  <Fragment slot="head">
+    <meta property="og:locale" content="id_ID" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Crumbs items={[{ name: 'Teaching', url: '/teaching/' }, { name: MN.brand, url: `${BASE}/` }]} />
+
+  <section class="mn-hero">
+    <div>
+      <p class="eyebrow">{MN.hero_eyebrow}</p>
+      <h1 class="page-title">{MN.title}</h1>
+      <p class="page-intro" set:html={mdInline(MN.hero_intro)} />
+      <p class="mn-actions">
+        <a class="btn" href={url('instalasi')}>Mulai dari nol</a>
+        <a class="btn" href={`${BASE}/forest-plot/`}>Forest Plot Generator</a>
+        <a class="btn-plain" href={`${BASE}/kalkulator/`}>Kalkulator SE ke SD &rarr;</a>
+        <a class="btn-plain" href="/uploads/files/metainclusa/metainclusa-skrip-dan-data.zip" download>Unduh semua skrip R dan data (ZIP) &darr;</a>
+      </p>
+    </div>
+    <Fragment set:html={HERO_SVG} />
+  </section>
+
+  <div class="mn-stats" role="list">
+    <div role="listitem"><strong>{all.length}</strong><span>tutorial, dasar sampai NMA</span></div>
+    <div role="listitem"><strong>{nPapers}</strong><span>paper terbit sebagai sumber data</span></div>
+    <div role="listitem"><strong>{TOOLS.length}</strong><span>alat interaktif + 16 kalkulator</span></div>
+    <div role="listitem"><strong>Rp0</strong><span>gratis, tanpa daftar</span></div>
+  </div>
+
+  <MnNav />
+
+  {MN.why && (
+    <section class="mn-section" id="mengapa" aria-labelledby="h-why" style="margin-top:0">
+      <h2 id="h-why">{MN.why_title}</h2>
+      <div class="prose" set:html={md(MN.why)} />
+      {MN.why_image && <figure class="fig"><img src={MN.why_image} alt="Grafik tren systematic review dan meta-analisis berafiliasi Indonesia di PubMed 2005 sampai 2025" width="1400" height="752" loading="lazy" decoding="async" />{MN.why_caption && <figcaption>{MN.why_caption}</figcaption>}</figure>}
+    </section>
+  )}
+
+  <section class="mn-section" id="apa-itu-r" aria-labelledby="h-r">
+    <h2 id="h-r">Apa itu R? Penjelasan dua menit</h2>
+    <div class="prose" set:html={md(MN.about_r)} />
+    <div class="mn-analogy">
+      {MN.analogies.map((a) => <div><span class="k">{a.key}</span><h3>{a.title}</h3><p>{a.text}</p></div>)}
+    </div>
+    <h3>R dibandingkan SPSS dan RevMan</h3>
+    <div class="mn-compare">
+      <table>
+        <thead><tr><th>Aspek</th><th>SPSS</th><th>RevMan</th><th>R</th></tr></thead>
+        <tbody>{MN.compare.map((c) => <tr><th scope="row">{c.aspek}</th><td>{c.spss}</td><td>{c.revman}</td><td>{c.r}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mn-section" id="versi" aria-labelledby="h-versi">
+    <h2 id="h-versi">Versi itu penting</h2>
+    <div class="prose" set:html={md(MN.versions)} />
+  </section>
+
+  <section class="mn-section" id="pilih" aria-labelledby="h-pilih">
+    <h2 id="h-pilih">Analisis apa yang saya perlukan?</h2>
+    <p>{MN.chooser_intro}</p>
+    <div class="mn-chooser" data-chooser>
+      <fieldset>
+        <legend>1. Apa yang dibandingkan di setiap studi?</legend>
+        <div class="mn-choices" data-q="1">
+          <button type="button" data-v="satu" aria-pressed="false">Satu kelompok saja (prevalensi, rerata)</button>
+          <button type="button" data-v="dua" aria-pressed="false">Dua kelompok (intervensi vs kontrol, terpapar vs tidak)</button>
+          <button type="button" data-v="banyak" aria-pressed="false">Tiga intervensi atau lebih</button>
+          <button type="button" data-v="dta" aria-pressed="false">Akurasi uji diagnostik</button>
+          <button type="button" data-v="tidak" aria-pressed="false">Studi terlalu beragam untuk digabung</button>
+        </div>
+      </fieldset>
+      <fieldset data-step2 hidden>
+        <legend>2. Data apa yang dilaporkan artikel?</legend>
+        <div class="mn-choices" data-q="2"></div>
+      </fieldset>
+      <p class="mn-answer" data-answer aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="mn-section" id="jalur-belajar" aria-labelledby="h-jalur">
+    <h2 id="h-jalur">Jalur belajar</h2>
+    <p class="mn-lead">Ikuti berurutan bila Anda pemula. Setiap tutorial berdiri sendiri, dengan data yang bisa diunduh, kode lengkap, gambar hasil, cara membaca output, dan contoh kalimat untuk naskah.</p>
+    {byLevel.map((lv) => (
+      <div class="mn-level">
+        <div class="mn-level-head"><h3>{lv.label}</h3><p>{lv.desc}</p></div>
+        <ol class="mn-list">
+          {lv.items.map((t, i) => (
+            <li class="mn-item">
+              <span class="mn-num">{String(all.indexOf(t) + 1).padStart(2, '0')}</span>
+              <div>
+                <h4><a href={url(t.id)}>{t.data.title}</a>{t.data.generator && <span class="mn-tag alt">+ generator</span>}</h4>
+                <p>{t.data.description}{t.data.minutes ? ` · ${t.data.minutes} menit` : ''}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <section class="mn-section" id="alat" aria-labelledby="h-alat">
+    <h2 id="h-alat">Alat gratis</h2>
+    <ul class="mn-cardgrid">
+      {TOOLS.map((t) => (
+        <li class="mn-tool">
+          <Fragment set:html={ICONS[t.icon]} />
+          <h3><a href={t.href}>{t.title}</a>{t.beta && <span class="mn-beta">beta</span>}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="meta" style="margin-top:.75rem">{MN.privacy_note}</p>
+  </section>
+
+  <section class="mn-section" id="swim" aria-labelledby="h-swim">
+    <h2 id="h-swim">Tidak bisa dimeta-analisis? Gunakan SWiM</h2>
+    <div class="prose" set:html={md(MN.swim_teaser)} />
+    <p><a class="btn" href={url('swim')}>Pelajari SWiM</a></p>
+  </section>
+
+  <section class="mn-section" id="sumber-data" aria-labelledby="h-sumber">
+    <h2 id="h-sumber">Sumber data contoh</h2>
+    <p>Semua data latihan diambil dari systematic review dan meta-analisis yang telah terbit. Bila tutorial ini menginspirasi metode Anda, silakan kutip paper sumbernya.</p>
+    <ol class="mn-sources">
+      {PAPERS.map((p) => <li><span>{p.cite}</span> <a href={`https://doi.org/${p.doi}`} rel="noopener" target="_blank">doi:{p.doi}</a><br /><span class="meta">Dipakai untuk: {p.used}</span></li>)}
+    </ol>
+  </section>
+
+  <CiteBox id="cara-mengutip" />
+
+  <section class="mn-section mn-faq" id="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Pertanyaan yang sering diajukan</h2>
+    {MN.faq.map((f) => <details><summary>{f.q}</summary><div set:html={md(f.a)} /></details>)}
+  </section>
+
+  {MN.terms && (
+    <section class="mn-section mn-terms" id="lisensi" aria-labelledby="h-terms">
+      <h2 id="h-terms">{MN.terms_title}</h2>
+      <div class="prose" set:html={md(MN.terms)} />
+      {MN.changelog && <details class="mn-changelog"><summary>Riwayat versi</summary><div class="prose" set:html={md(MN.changelog)} /></details>}
+    </section>
+  )}
+
+  <p class="meta section">{MN.brand} versi {MN.version}. {MN.tested_with} Terakhir diperbarui {new Date(MN.updated).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+</Base>
+
+<script>
+  // "Which analysis do I need?" chooser
+  const B = '/teaching/meta-analisis/';
+  const step2: Record<string, [string, string][]> = {
+    satu: [['prop', 'Jumlah kejadian dari total (mis. 32 dari 55)'], ['mean', 'Rerata ± SD'], ['median', 'Median (IQR) atau rentang']],
+    dua: [['bin', 'Jumlah kejadian per kelompok'], ['rare', 'Kejadian sangat jarang / ada angka 0'], ['cont', 'Rerata ± SD per kelompok'], ['gen', 'HR, OR atau RR terkoreksi + 95% CI'], ['median', 'Median (IQR) per kelompok']],
+  };
+  const answers: Record<string, [string, string]> = {
+    prop: ['single-arm-proporsi', 'Meta-analisis single-arm proporsi (prevalensi), lalu cek kekokohannya dengan leave-one-out.'],
+    mean: ['single-arm-rerata', 'Meta-analisis single-arm rerata (metamean).'],
+    median: ['median-iqr-ke-mean-sd', 'Konversikan dulu median/IQR ke rerata dan SD, lalu lanjutkan ke tutorial yang sesuai.'],
+    bin: ['dua-kelompok-biner', 'Meta-analisis dua kelompok, luaran biner (RR atau OR).'],
+    rare: ['kejadian-langka-sel-nol', 'Luaran biner dengan kejadian langka: Mantel-Haenszel, Peto, dan penanganan sel nol.'],
+    cont: ['dua-kelompok-kontinu', 'Meta-analisis dua kelompok, luaran kontinu (MD atau SMD).'],
+    gen: ['generic-inverse-variance', 'Generic inverse variance: gabungkan HR/OR/RR yang sudah disesuaikan dari artikel.'],
+    banyak: ['network-meta-analysis', 'Network meta-analysis untuk membandingkan banyak intervensi sekaligus.'],
+    dta: ['uji-diagnostik-dta', 'Meta-analisis akurasi uji diagnostik (model bivariat).'],
+    tidak: ['swim', 'Synthesis Without Meta-analysis (SWiM): sintesis yang sistematis tanpa menggabungkan angka.'],
+  };
+  const root = document.querySelector('[data-chooser]');
+  if (root) {
+    const ans = root.querySelector('[data-answer]') as HTMLElement;
+    const s2 = root.querySelector('[data-step2]') as HTMLElement;
+    const q2 = root.querySelector('[data-q="2"]') as HTMLElement;
+    const show = (k: string) => { const [id, txt] = answers[k]; ans.innerHTML = `${txt} <a href="${B}${id}/">Buka tutorial &rarr;</a>`; };
+    const press = (group: Element, btn: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    root.querySelector('[data-q="1"]')?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      press(b.parentElement!, b);
+      const v = b.dataset.v!;
+      if (step2[v]) { s2.hidden = false; q2.innerHTML = step2[v].map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="false">${l}</button>`).join(''); ans.innerHTML = ''; }
+      else { s2.hidden = true; show(v); }
+    });
+    q2.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (!b) return; press(q2, b); show(b.dataset.v!); });
+  }
+</script>
+
+<style>
+  .mn-sources { padding-left: 1.25rem; font-size: .92rem; }
+  .mn-sources li { margin-bottom: .75rem; }
+</style>

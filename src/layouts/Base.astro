@@ -13,13 +13,17 @@ interface Props {
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
   katex?: boolean;
+  /** Page language, e.g. "id" for the Indonesian MetaInclusa pages. */
+  lang?: string;
+  /** Wider main column (72rem) for interactive tools. */
+  wide?: boolean;
 }
-const { katex = false, ...seo } = Astro.props;
+const { katex = false, lang = 'en', wide = false, ...seo } = Astro.props;
 // Neue Montreal for the header, only once its font files are uploaded and the option is on in Settings.
 const neueMontreal = (SITE as any).header_font === 'neue-montreal';
 ---
 <!doctype html>
-<html lang="en" class={neueMontreal ? 'nm' : undefined}>
+<html lang={lang} class={neueMontreal ? 'nm' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,10 +45,10 @@ const neueMontreal = (SITE as any).header_font === 'neue-montreal';
     <Seo {...seo}><slot name="head" /></Seo>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{lang === 'id' ? 'Langsung ke konten' : 'Skip to content'}</a>
     <Header />
     <main id="main">
-      <div class="wrap">
+      <div class={wide ? 'wrap wide' : 'wrap'}>
         <slot />
       </div>
     </main>

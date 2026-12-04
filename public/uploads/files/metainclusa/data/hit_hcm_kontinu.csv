@@ -1,0 +1,20 @@
+no,domain,luaran,studi,desain,pembanding,mean_hit,sd_hit,n_hit,mean_pemb,sd_pemb,n_pemb,p_publikasi
+1,Tanda vital & kapasitas aerobik,SBP (mmHg),MacNamara 2023,RCT,HIT vs MIT,171.43,19.13,7,198.88,34.8,8,0.077
+2,Tanda vital & kapasitas aerobik,DBP (mmHg),MacNamara 2023,RCT,HIT vs MIT,86,11.3,7,89,19.09,8,0.713
+3,Tanda vital & kapasitas aerobik,HR maks (x/menit),MacNamara 2023,RCT,HIT vs MIT,162.14,13.81,7,163.25,6.61,8,0.849
+4,Tanda vital & kapasitas aerobik,VO2 maks (mL/kg/menit),MacNamara 2023,RCT,HIT vs MIT,26.56,8.67,7,24.89,6.1,8,0.677
+5,Fungsi & struktur ventrikel kiri,LVEF (%),MacNamara 2023,RCT,HIT vs MIT,67,7,7,62,7,8,0.191
+6,Fungsi & struktur ventrikel kiri,LVEF (%),Dejgaard 2018,Potong lintang,Atlet vs non-atlet,61,6,44,62,7,77,0.409
+7,Fungsi & struktur ventrikel kiri,LVEF (%),Pelliccia 2020,Kohort retrospektif,Tetap berlatih vs berhenti,65,4.6,27,65,4.6,61,1.000
+8,Fungsi & struktur ventrikel kiri,LVEDV (mL),MacNamara 2023,RCT,HIT vs MIT,143,38,7,140,21,8,0.856
+9,Fungsi & struktur ventrikel kiri,LVEDV (mL),Dejgaard 2018,Potong lintang,Atlet vs non-atlet,96,33,44,76,27,77,0.001
+10,Fungsi & struktur ventrikel kiri,LVDD (mm),MacNamara 2023,RCT,HIT vs MIT,41,7,7,47,9,8,0.171
+11,Fungsi & struktur ventrikel kiri,Stroke volume (mL),MacNamara 2023,RCT,HIT vs MIT,97,31,7,87,14,8,0.446
+12,Fungsi & struktur ventrikel kiri,Stroke volume (mL),Dejgaard 2018,Potong lintang,Atlet vs non-atlet,58,21,44,47,17,77,0.004
+13,Obstruksi LVOT,Gradien LVOT istirahat,Lampert 2023,Kohort,Vigorous vs non-vigorous,18.3,22.3,699,23.0,25.9,961,<0.001
+14,Obstruksi LVOT,Gradien LVOT provokasi,Lampert 2023,Kohort,Vigorous vs non-vigorous,39.6,42.0,699,51.1,46.3,961,<0.001
+15,Obstruksi LVOT,Puncak LVOT istirahat,MacNamara 2023,RCT,HIT vs MIT,12.89,11.83,7,10.8,8.46,8,0.704
+16,Obstruksi LVOT,Puncak LVOT Valsava,MacNamara 2023,RCT,HIT vs MIT,20.86,17.53,7,19.06,5.05,8,0.797
+17,Obstruksi LVOT,Puncak LVOT pasca-latihan,MacNamara 2023,RCT,HIT vs MIT,52.87,48.6,7,38.79,39.65,8,0.553
+18,Fungsi & struktur ventrikel kiri,Global longitudinal strain (%),MacNamara 2023,RCT,HIT vs MIT,-16.67,3.83,7,-16.34,4.28,8,0.877
+19,Fungsi & struktur ventrikel kiri,Global longitudinal strain (%),Dejgaard 2018,Potong lintang,Atlet vs non-atlet,-16.9,3.3,44,-16.4,3.7,77,0.445

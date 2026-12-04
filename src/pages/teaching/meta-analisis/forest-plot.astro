@@ -1,0 +1,28 @@
+---
+// Forest Plot Generator (beta). All computation runs in the browser (src/lib/metainclusa/engine.mjs),
+// checked against R meta 9.0-0 in scripts/metainclusa-test.mjs.
+import ToolPage from '../../../components/metainclusa/ToolPage.astro';
+import { MN, BASE } from '../../../lib/metainclusa/site';
+---
+<ToolPage title="Forest Plot Generator" seoTitle="Forest Plot Generator Gratis: Meta-Analisis Online Bahasa Indonesia (MetaInclusa)" slug="forest-plot" beta
+  description="Buat forest plot meta-analisis gratis langsung di browser: proporsi, rerata, OR, RR, RD, MD, SMD, HR. Lengkap dengan I², τ², interval prediksi, funnel plot, Egger, trim-and-fill, leave-one-out, kumulatif, Baujat, subgrup, meta-regresi, teks laporan dan kode R."
+  intro="Tempel tabel dari Excel, pilih model, lalu unduh gambar resolusi tinggi. Hasil dilengkapi tabel per studi, heterogenitas, analisis sensitivitas, teks laporan otomatis (Indonesia dan Inggris), dan kode R untuk mereproduksi analisis.">
+  <p class="mn-note">Versi beta. Mesin perhitungan diuji terhadap paket R <code>meta</code> 9.0-0 (1.648 angka identik pada data contoh). Untuk naskah final, ulangi analisis di R dengan kode yang disediakan di tab <em>Kode R</em>. {MN.privacy_note}</p>
+  <div id="mn-generator"><p class="meta">Memuat generator…</p><noscript><p>Alat ini membutuhkan JavaScript.</p></noscript></div>
+  <section class="prose" style="max-width:50rem;margin-top:3rem">
+    <h2>Cara memakai</h2>
+    <ol>
+      <li>Pilih <strong>jenis data</strong>: proporsi satu kelompok, rerata satu kelompok, dua kelompok biner, dua kelompok kontinu, estimasi dengan 95% CI (HR, OR/RR terkoreksi), atau korelasi.</li>
+      <li>Tempel tabel dari Excel atau Google Sheets. Baris pertama berisi judul kolom. Kolom tambahan <code>subgrup</code>, <code>tahun</code> dan <code>moderator</code> bersifat opsional.</li>
+      <li>Atur model. Untuk sebagian besar review klinis, gunakan efek acak dengan REML; aktifkan Hartung-Knapp bila studi sedikit.</li>
+      <li>Unduh gambar (SVG untuk diedit, PNG resolusi tinggi untuk jurnal), salin teks laporan, dan simpan kode R.</li>
+    </ol>
+    <p>Belum paham istilahnya? Baca <a href={`${BASE}/konsep-meta-analisis/`}>Konsep inti meta-analisis</a>. Data dalam bentuk SE, CI, median atau nilai p? Konversikan dulu dengan <a href={`${BASE}/kalkulator/`}>kalkulator</a>.</p>
+  </section>
+</ToolPage>
+<script>
+  import { mountGenerator } from '../../../lib/metainclusa/generator-ui.mjs';
+  const el = document.getElementById('mn-generator') as HTMLElement;
+  const key = new URLSearchParams(location.search).get('data') || 'prevalensi_rvd_ppcm';
+  mountGenerator(el, { dataset: key });
+</script>

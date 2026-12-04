@@ -1,0 +1,94 @@
+---
+// MetaInclusa calculators. Formulas are rendered to HTML with KaTeX at build time (no maths JavaScript in the
+// browser); the small script below only does the arithmetic (src/lib/metainclusa/calculators.mjs).
+import katex from 'katex';
+import ToolPage from '../../../components/metainclusa/ToolPage.astro';
+import { CALCS, UNITS } from '../../../lib/metainclusa/calculators.mjs';
+import { BASE, MN } from '../../../lib/metainclusa/site';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true, throwOnError: false, output: 'html' });
+const groups = [...new Set(CALCS.map((c) => c.group))];
+---
+<ToolPage title="Kalkulator Konversi Meta-Analisis" seoTitle="Kalkulator SE ke SD, CI ke SD, Median ke Mean, OR ke RR untuk Meta-Analisis (MetaInclusa)" slug="kalkulator" katex
+  description="Kalkulator gratis untuk ekstraksi data meta-analisis: SE ke SD, 95% CI ke SD, nilai p ke SD, median dan IQR ke rerata dan SD, gabung dua kelompok, SD perubahan, Hedges g, OR ke RR, log HR dan SE, tabel 2x2, Fisher z, serta konversi satuan laboratorium. Lengkap dengan rumus dan penjelasan."
+  intro="Data di artikel jarang langsung siap pakai. Kalkulator ini mengubah SE, CI, nilai p, median dan rasio menjadi angka yang dibutuhkan meta-analisis. Setiap kalkulator menampilkan rumus, penjelasan sederhana, kode R, dan rujukannya.">
+  <div style="max-width:50rem">
+    <p class="mn-note">{MN.privacy_note} Hasil dicek terhadap R. Simpan catatan konversi yang Anda lakukan untuk dilaporkan di bagian Metode (mis. "SD dihitung dari 95% CI sesuai Cochrane Handbook 6.5.2.2").</p>
+    <nav aria-label="Daftar kalkulator">
+      <ol class="mn-calc-index">
+        {CALCS.map((c) => <li><a href={`#${c.id}`}>{c.title}</a></li>)}
+        <li><a href="#satuan">Konversi satuan laboratorium</a></li>
+      </ol>
+    </nav>
+    {groups.map((g) => (
+      <section class="mn-calc-group" aria-label={g}>
+        <h2>{g}</h2>
+        {CALCS.filter((c) => c.group === g).map((c) => (
+          <section class="mn-calc" id={c.id} data-calc={c.id}>
+            <h3>{c.title}</h3>
+            <div class="mn-calc-grid">
+              <div>{c.inputs.map(([k, label, v]) => <label class="mn-field">{label}<input type="number" step="any" inputmode="decimal" data-in={k} value={v} /></label>)}</div>
+              <div><div class="mn-calc-res" data-res aria-live="polite"><p class="meta">Isi data untuk melihat hasil.</p></div></div>
+            </div>
+            <div class="mn-formula">{c.latex.map((l) => <Fragment set:html={tex(l)} />)}</div>
+            <p set:html={c.explain} />
+            <details><summary>Kode R setara</summary><pre><code>{c.r}</code></pre></details>
+            <p class="ref">Rujukan: {c.ref}</p>
+          </section>
+        ))}
+      </section>
+    ))}
+    <section class="mn-calc-group" aria-label="Satuan laboratorium">
+      <h2>Satuan laboratorium</h2>
+      <section class="mn-calc" id="satuan">
+        <h3>Konversi satuan konvensional dan SI</h3>
+        <div class="mn-calc-grid">
+          <div>
+            <label class="mn-field">Pemeriksaan<select data-unit-analyte>{UNITS.map((u, i) => <option value={i}>{u[0]} ({u[1]} ↔ {u[2]})</option>)}<option value="hba1c">HbA1c (% NGSP ↔ mmol/mol IFCC)</option></select></label>
+            <label class="mn-field">Arah<select data-unit-dir><option value="to">konvensional → SI</option><option value="from">SI → konvensional</option></select></label>
+            <label class="mn-field">Nilai (rerata, SD, atau batas CI)<input type="number" step="any" data-unit-val value="126" /></label>
+          </div>
+          <div><div class="mn-calc-res" data-unit-res aria-live="polite"></div></div>
+        </div>
+        <p>Rerata, SD dan batas CI dikonversi dengan faktor yang sama (perkalian). Lakukan konversi <em>sebelum</em> meta-analisis agar semua studi memakai satuan yang sama; atau gunakan SMD bila skala benar-benar berbeda. HbA1c memakai rumus linear: IFCC = (NGSP − 2,15) × 10,929, sehingga SD dikalikan 10,929 saja (tanpa pengurangan).</p>
+        <p class="ref">Faktor konversi: massa molar (glukosa 180,16; kolesterol 386,65; trigliserida 885,7 g/mol), kreatinin 88,42, urea nitrogen 0,357, asam urat 59,48, bilirubin 17,1, kalsium 0,2495; HbA1c: rumus master IFCC-NGSP.</p>
+      </section>
+    </section>
+    <p class="section">Data sudah siap? Lanjut ke <a href={`${BASE}/forest-plot/`}>Forest Plot Generator</a> atau tutorial <a href={`${BASE}/median-iqr-ke-mean-sd/`}>median/IQR ke rerata dan SD di R</a>.</p>
+  </div>
+</ToolPage>
+
+<script>
+  import { CALCS, UNITS, hba1c } from '../../../lib/metainclusa/calculators.mjs';
+  const fmt = (v: unknown, d = 3) => (typeof v === 'number' ? (Number.isFinite(v) ? v.toLocaleString('id-ID', { maximumFractionDigits: d, minimumFractionDigits: Math.min(d, 2) }) : '∞') : String(v));
+  for (const c of CALCS) {
+    const box = document.querySelector(`[data-calc="${c.id}"]`);
+    if (!box) continue;
+    const out = box.querySelector('[data-res]') as HTMLElement;
+    const run = () => {
+      const v: Record<string, number> = {};
+      box.querySelectorAll<HTMLInputElement>('[data-in]').forEach((i) => { v[i.dataset.in!] = i.value === '' ? NaN : Number(i.value.replace(',', '.')); });
+      let r: [string, unknown, number?][] | null = null;
+      try { r = c.compute(v as any) as any; } catch { r = null; }
+      out.innerHTML = r ? `<table>${r.map(([l, val, d]) => `<tr><td>${l}</td><td>${fmt(val, d ?? 3)}</td></tr>`).join('')}</table>` : '<p class="meta">Periksa kembali isian (angka positif, batas atas > batas bawah).</p>';
+    };
+    box.addEventListener('input', run);
+    run();
+  }
+  const an = document.querySelector('[data-unit-analyte]') as HTMLSelectElement, dir = document.querySelector('[data-unit-dir]') as HTMLSelectElement;
+  const val = document.querySelector('[data-unit-val]') as HTMLInputElement, ures = document.querySelector('[data-unit-res]') as HTMLElement;
+  const unit = () => {
+    const x = Number(val.value.replace(',', '.'));
+    if (!Number.isFinite(x)) { ures.innerHTML = ''; return; }
+    if (an.value === 'hba1c') {
+      const y = dir.value === 'to' ? hba1c(x, true) : hba1c(x, false);
+      ures.innerHTML = `<table><tr><td>${dir.value === 'to' ? 'mmol/mol (IFCC)' : '% (NGSP)'}</td><td>${fmt(y, 2)}</td></tr><tr><td>Untuk SD: kalikan/bagi 10,929</td><td>${fmt(dir.value === 'to' ? x * 10.929 : x / 10.929, 2)}</td></tr></table>`;
+      return;
+    }
+    const [name, conv, si, f] = UNITS[Number(an.value)] as [string, string, string, number];
+    const y = dir.value === 'to' ? x * f : x / f;
+    ures.innerHTML = `<table><tr><td>${name}</td><td>${fmt(y, 3)} ${dir.value === 'to' ? si : conv}</td></tr><tr><td>Faktor</td><td>${dir.value === 'to' ? '×' : '÷'} ${fmt(f, 5)}</td></tr></table>`;
+  };
+  [an, dir, val].forEach((e) => e.addEventListener('input', unit));
+  unit();
+</script>

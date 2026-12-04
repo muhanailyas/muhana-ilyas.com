@@ -1,0 +1,4 @@
+studi,tahun,kejadian_intervensi,n_intervensi,kejadian_kontrol,n_kontrol,subgrup
+Penulis A 2019,2019,10,50,18,50,RCT
+Penulis B 2020,2020,7,40,9,42,RCT
+Penulis C 2022,2022,15,120,25,118,Kohort
