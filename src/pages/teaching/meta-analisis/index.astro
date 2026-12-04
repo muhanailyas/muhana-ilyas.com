@@ -5,7 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/metainclusa/Crumbs.astro';
 import MnNav from '../../../components/metainclusa/MnNav.astro';
 import CiteBox from '../../../components/metainclusa/CiteBox.astro';
-import { MN, BASE, LEVELS, TOOLS, ICONS, HERO_SVG, PAPERS, OG_IMAGE, tutorials } from '../../../lib/metainclusa/site';
+import { MN, BASE, LEVELS, TOOLS, ICONS, HERO_SVG, PAPERS, OG_IMAGE, AUTHOR_LD, ARTICLE_LD, tutorials } from '../../../lib/metainclusa/site';
 import { md, mdInline, SITE } from '../../../lib/site';
 import '../../../styles/metainclusa.css';
 
@@ -17,7 +17,12 @@ const ld = [
   {
     '@context': 'https://schema.org', '@type': 'Course', name: MN.title, description: MN.seo_description, inLanguage: 'id',
     isAccessibleForFree: true, educationalLevel: 'Pemula sampai lanjutan',
-    provider: { '@type': 'Person', name: SITE.full_name, url: Astro.site?.toString() },
+    url: new URL(`${BASE}/`, Astro.site).toString(), alternateName: [MN.brand, 'MetaInclusa: meta-analysis with R in Indonesian'],
+    provider: AUTHOR_LD, author: AUTHOR_LD, version: MN.version, dateModified: MN.updated,
+    keywords: 'meta-analisis, meta-analysis, systematic review, R, forest plot, metafor, meta, netmeta, PRISMA 2020, SWiM, bahasa Indonesia',
+    about: ['Meta-analysis', 'Systematic review', 'R (programming language)', 'Evidence-based medicine'],
+    audience: { '@type': 'Audience', audienceType: 'Mahasiswa kedokteran, dokter, dan tenaga kesehatan Indonesia' },
+    ...ARTICLE_LD,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'IDR', category: 'Free' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT12H' },
     teaches: ['Meta-analisis dengan R', 'Forest plot', 'Heterogenitas', 'Meta-regresi', 'Network meta-analysis', 'Synthesis Without Meta-analysis (SWiM)'],

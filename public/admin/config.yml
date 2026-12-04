@@ -322,6 +322,7 @@ collections:
             hint: "Jangan sebut nama jurnal sebelum terbit. Setelah artikel MetaInclusa terbit, ganti ketiga sitasi di bawah dengan sitasi artikel dan kosongkan Status."
             fields:
               - { name: status, label: Status, widget: text, required: false }
+              - { name: article_doi, label: "DOI artikel (isi setelah terbit)", widget: string, required: false, hint: "Hanya DOI-nya, mis. 10.3352/xxxx.2027.24.1. Setelah diisi, DOI muncul di kotak sitasi semua halaman dan di data terstruktur untuk Google dan AI." }
               - { name: apa, label: APA, widget: text }
               - { name: vancouver, label: Vancouver, widget: text }
               - { name: bibtex, label: BibTeX, widget: text }

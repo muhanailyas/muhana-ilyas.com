@@ -8,6 +8,21 @@ export const MN = settings as MnSettings;
 export const BASE = '/teaching/meta-analisis';
 export const OG_IMAGE = '/uploads/images/metainclusa/og-metainclusa.png';
 
+// Structured data shared by all MetaInclusa pages: one consistent author identity (ORCID and profiles)
+// and, once the article is published, its DOI (Admin > MetaInclusa > Cara mengutip > DOI artikel).
+import site from '../../../content/settings/site.json';
+const PROFILE_LABELS = ['ORCID', 'Google Scholar', 'Scopus', 'ResearchGate', 'GitHub', 'LinkedIn'];
+export const AUTHOR_LD = {
+  '@type': 'Person', name: site.full_name, url: 'https://muhana-ilyas.com/',
+  sameAs: (site.socials as { label: string; url: string }[]).filter((s) => PROFILE_LABELS.includes(s.label)).map((s) => s.url),
+};
+const doi = (settings.citation as { article_doi?: string }).article_doi?.trim();
+export const ARTICLE_DOI_URL = doi ? `https://doi.org/${doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}` : '';
+/** Extra schema.org fields that point search engines and AI assistants to the citable article. */
+export const ARTICLE_LD = ARTICLE_DOI_URL
+  ? { citation: ARTICLE_DOI_URL, subjectOf: { '@type': 'ScholarlyArticle', url: ARTICLE_DOI_URL, sameAs: ARTICLE_DOI_URL, author: AUTHOR_LD } }
+  : {};
+
 export const LEVELS = {
   dasar: { label: 'Dasar', desc: 'Mulai di sini: instalasi, bahasa R, menyiapkan data, dan konsep inti.' },
   inti: { label: 'Inti', desc: 'Analisis yang paling sering dipakai: single-arm dan dua kelompok.' },

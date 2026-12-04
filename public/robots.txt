@@ -1,3 +1,21 @@
+# Search engines and AI assistants are welcome to read and cite this site.
+# Only the admin panel is off limits.
 User-agent: *
 Disallow: /admin/
+
+# AI search and assistant crawlers (listed explicitly so they are clearly allowed)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckDuckBot
+Disallow: /admin/
+
 Sitemap: https://muhana-ilyas.com/sitemap-index.xml

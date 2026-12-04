@@ -8,7 +8,7 @@ import CiteBox from '../../../components/metainclusa/CiteBox.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
-import { MN, BASE, LEVELS, OG_IMAGE, tutorials } from '../../../lib/metainclusa/site';
+import { MN, BASE, LEVELS, OG_IMAGE, AUTHOR_LD, ARTICLE_DOI_URL, tutorials } from '../../../lib/metainclusa/site';
 import { mdInline, SITE } from '../../../lib/site';
 import '../../../styles/metainclusa.css';
 
@@ -33,11 +33,11 @@ const ld = {
   '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.title, description: d.description, inLanguage: 'id',
   url: pageUrl, isAccessibleForFree: true, learningResourceType: 'Tutorial', educationalLevel: LEVELS[d.level].label,
   keywords: [...d.keywords, 'meta-analisis', 'R', 'systematic review'].join(', '),
-  author: { '@type': 'Person', name: SITE.full_name, url: Astro.site?.toString() },
-  publisher: { '@type': 'Person', name: SITE.full_name },
+  author: AUTHOR_LD,
+  publisher: AUTHOR_LD,
   isPartOf: { '@type': 'Course', name: MN.title, url: new URL(`${BASE}/`, Astro.site).toString() },
   ...(d.updated ? { dateModified: d.updated.toISOString() } : {}),
-  ...(d.source_doi ? { citation: `https://doi.org/${d.source_doi}` } : {}),
+  ...((d.source_doi || ARTICLE_DOI_URL) ? { citation: [ARTICLE_DOI_URL, d.source_doi ? `https://doi.org/${d.source_doi}` : ''].filter(Boolean) } : {}),
 };
 ---
 <Base title={`${d.title} | ${MN.brand}`} description={d.description} lang="id" katex type="article" image={OG_IMAGE}>

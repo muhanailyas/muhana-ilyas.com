@@ -80,6 +80,7 @@
   "privacy_note": "Forest Plot Generator dan kalkulator berjalan sepenuhnya di browser Anda. Data yang Anda tempel tidak dikirim ke server mana pun.",
   "citation": {
     "status": "Artikel ilmiah yang memperkenalkan MetaInclusa sedang dalam proses telaah sejawat (*peer review*) di jurnal ilmiah. Sampai artikel terbit, kutip situs ini sebagai berikut; sitasi artikel akan ditambahkan di sini setelah terbit.",
+    "article_doi": "",
     "apa": "Ilyas, M. F. (2026). MetaInclusa (Versi 1.0): Panduan dan alat systematic review dan meta-analisis dengan R untuk tenaga kesehatan Indonesia [Situs web]. https://muhana-ilyas.com/teaching/meta-analisis/",
     "vancouver": "Ilyas MF. MetaInclusa versi 1.0: panduan dan alat systematic review dan meta-analisis dengan R untuk tenaga kesehatan Indonesia [Internet]. 2026 [dikutip tgl bln thn]. Tersedia dari: https://muhana-ilyas.com/teaching/meta-analisis/",
     "bibtex": "@misc{ilyas2026metainclusa,\n  author       = {Ilyas, Muhana Fawwazy},\n  title        = {{MetaInclusa}: Panduan dan alat systematic review dan meta-analisis dengan {R} untuk tenaga kesehatan Indonesia},\n  year         = {2026},\n  version      = {1.0},\n  howpublished = {\\url{https://muhana-ilyas.com/teaching/meta-analisis/}},\n  note         = {Diakses tanggal ...}\n}"
